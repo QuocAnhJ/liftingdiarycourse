@@ -9,6 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **ALWAYS** check the relevant file(s) in `docs/` first before writing or generating any code — no exceptions, even for small or seemingly obvious changes (e.g. `docs/ui.md` for UI/component work). Follow the conventions and guidance there over defaults or training data. If no relevant doc exists for the area you're working in, say so explicitly before proceeding.
 
 - /docs/ui.md
+- /docs/data-fetching.md
 
 ## Project state
 
