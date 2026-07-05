@@ -4,6 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 @AGENTS.md
 
+## Docs first
+
+**ALWAYS** check the relevant file(s) in `docs/` first before writing or generating any code — no exceptions, even for small or seemingly obvious changes (e.g. `docs/ui.md` for UI/component work). Follow the conventions and guidance there over defaults or training data. If no relevant doc exists for the area you're working in, say so explicitly before proceeding.
+
+- /docs/ui.md
+
 ## Project state
 
 This is a freshly scaffolded Next.js app (App Router) with no custom features implemented yet — `src/app/page.tsx` is still the default `create-next-app` starter page. There is no established architecture to document beyond the stock Next.js App Router conventions (`src/app/layout.tsx` is the root layout, routes are folders under `src/app/`).
