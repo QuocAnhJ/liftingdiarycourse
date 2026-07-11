@@ -1,4 +1,14 @@
 import { db } from "@/db";
+import { workouts } from "@/db/schema";
+
+export async function createWorkoutForUser(userId: string, name: string | null) {
+  const [workout] = await db
+    .insert(workouts)
+    .values({ userId, name })
+    .returning();
+
+  return workout;
+}
 
 export async function getWorkoutsForUser(userId: string) {
   return db.query.workouts.findMany({
