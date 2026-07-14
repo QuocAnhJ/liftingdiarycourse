@@ -57,14 +57,13 @@ export function DashboardClient({
       </div>
 
       <Popover>
-        <PopoverTrigger asChild>
-          <Button
-            variant="outline"
-            className="w-fit justify-start font-normal"
-          >
-            <CalendarIcon />
-            {format(activeDate, "do MMM yyyy")}
-          </Button>
+        <PopoverTrigger
+          render={
+            <Button variant="outline" className="w-fit justify-start font-normal" />
+          }
+        >
+          <CalendarIcon />
+          {format(activeDate, "do MMM yyyy")}
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align="start">
           <Calendar

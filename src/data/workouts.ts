@@ -1,3 +1,5 @@
+import { and, eq } from "drizzle-orm";
+
 import { db } from "@/db";
 import { workouts } from "@/db/schema";
 
@@ -31,3 +33,34 @@ export async function getWorkoutsForUser(userId: string) {
 export type WorkoutWithExercises = Awaited<
   ReturnType<typeof getWorkoutsForUser>
 >[number];
+
+export async function getWorkoutForUser(userId: string, workoutId: string) {
+  return db.query.workouts.findFirst({
+    where: { id: workoutId, userId },
+    with: {
+      workoutExercises: {
+        orderBy: { order: "asc" },
+        with: {
+          exercise: true,
+          sets: {
+            orderBy: { setNumber: "asc" },
+          },
+        },
+      },
+    },
+  });
+}
+
+export async function updateWorkoutNameForUser(
+  userId: string,
+  workoutId: string,
+  name: string | null
+) {
+  const [workout] = await db
+    .update(workouts)
+    .set({ name })
+    .where(and(eq(workouts.id, workoutId), eq(workouts.userId, userId)))
+    .returning();
+
+  return workout;
+}
